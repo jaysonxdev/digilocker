@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each file document can only be read or written by the user
+    // whose uid matches the document's ownerId field.
+    match /files/{docId} {
+
+      // Read (list + get): only the owning user
+      allow read: if request.auth != null
+                  && request.auth.uid == resource.data.ownerId;
+
+      // Create: only if the caller sets ownerId to their own uid
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.ownerId;
+
+      // Update: only the owning user, and they cannot change ownerId
+      allow update: if request.auth != null
+                    && request.auth.uid == resource.data.ownerId
+                    && request.resource.data.ownerId == resource.data.ownerId;
+
+      // Delete: only the owning user
+      allow delete: if request.auth != null
+                    && request.auth.uid == resource.data.ownerId;
+    }
+  }
+}

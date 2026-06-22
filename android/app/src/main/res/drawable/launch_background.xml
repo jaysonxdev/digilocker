@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Brand blue background — eliminates the white flash while Flutter boots -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#2196F3"/>
+        </shape>
+    </item>
+    <!-- Centered app icon -->
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/ic_launcher"/>
+    </item>
+</layer-list>
